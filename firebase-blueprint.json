@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Durable game state and profile data for an authenticated Pool Siyah player.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player's public nickname shown on profile and leaderboard."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Current spendable coin balance."
+        },
+        "totalCoins": {
+          "type": "integer",
+          "description": "Lifetime coins earned by the player."
+        },
+        "diamonds": {
+          "type": "integer",
+          "description": "Current spendable diamond balance."
+        },
+        "totalDiamondsFound": {
+          "type": "integer",
+          "description": "Total diamonds earned or dropped."
+        },
+        "totalTaps": {
+          "type": "integer",
+          "description": "Lifetime coin clicks."
+        },
+        "totalCrits": {
+          "type": "integer",
+          "description": "Lifetime critical hits."
+        },
+        "tapsSinceLastSkin": {
+          "type": "integer",
+          "description": "Tap counter since last random skin drop."
+        },
+        "energy": {
+          "type": "integer",
+          "description": "Current stored tap energy."
+        },
+        "lastEnergyRefillMs": {
+          "type": "integer",
+          "description": "Epoch milliseconds timestamp of last energy update."
+        },
+        "equippedSkinId": {
+          "type": "string",
+          "description": "Currently active coin skin identifier."
+        },
+        "unlockedSkinIds": {
+          "type": "array",
+          "description": "List of unlocked coin skin identifiers (up to 150)."
+        },
+        "upgradeLevels": {
+          "type": "object",
+          "description": "Map of upgrade IDs to integer upgrade levels."
+        },
+        "claimedAchievementIds": {
+          "type": "array",
+          "description": "List of claimed achievement identifiers."
+        },
+        "dailyStreak": {
+          "type": "integer",
+          "description": "Current daily login streak count."
+        },
+        "lastDailyClaimDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD string of the most recent daily reward claim."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "coins",
+        "totalCoins",
+        "diamonds",
+        "totalDiamondsFound",
+        "totalTaps",
+        "totalCrits",
+        "tapsSinceLastSkin",
+        "energy",
+        "lastEnergyRefillMs",
+        "equippedSkinId",
+        "unlockedSkinIds",
+        "upgradeLevels",
+        "claimedAchievementIds",
+        "dailyStreak",
+        "lastDailyClaimDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII competitive summary for the Pool Siyah leaderboard.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public player nickname."
+        },
+        "equippedSkinId": {
+          "type": "string",
+          "description": "Equipped skin ID for pixel badge rendering."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Current coins."
+        },
+        "totalCoins": {
+          "type": "integer",
+          "description": "Lifetime coins earned."
+        },
+        "diamonds": {
+          "type": "integer",
+          "description": "Current diamonds."
+        },
+        "unlockedSkinsCount": {
+          "type": "integer",
+          "description": "Count of unlocked skins."
+        },
+        "totalTaps": {
+          "type": "integer",
+          "description": "Lifetime taps."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last sync timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "equippedSkinId",
+        "coins",
+        "totalCoins",
+        "diamonds",
+        "unlockedSkinsCount",
+        "totalTaps",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PlayerProfile"
+      },
+      "description": "Owner-only player profile and full game progression state."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public competitive leaderboard entries readable by authenticated players and writable only by the owning player."
+    }
+  }
+}

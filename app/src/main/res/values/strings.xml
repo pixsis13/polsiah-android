@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">پول سیاه</string>
+    <string name="sign_in_with_google">ورود با حساب گوگل</string>
+    <string name="auth_subtitle">سکه بزن، الماس شکار کن، بیش از ۱۰۰ اسکین کمیاب جمع کن و در جدول رده‌بندی اول شو!</string>
+    <string name="nav_tap">سکه</string>
+    <string name="nav_shop">فروشگاه</string>
+    <string name="nav_leaderboard">رتبه‌بندی</string>
+    <string name="nav_achievements">دستاوردها</string>
+    <string name="nav_profile">پروفایل</string>
+</resources>

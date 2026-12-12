@@ -1,0 +1,6 @@
+{
+  "name": "پول سیاه",
+  "description": "بازی کلیکی پیکسلی عمودی با بیش از ۱۰۰ اسکین سکه، الماس، فروشگاه، ارتقا، دستاوردها، پاداش روزانه و جدول رده‌بندی بازیکنان",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
